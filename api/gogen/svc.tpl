@@ -4,20 +4,21 @@
 package svc
 
 import (
+	"database/sql"
+
 	{{.configImport}}
 
 	"github.com/gchhotels/pkgx/provide"
-	"gorm.io/gorm"
 )
 
 type ServiceContext struct {
 	Config {{.config}}
-	DB *gorm.DB
+	DB *sql.DB
 	{{.middleware}}
 }
 
 func NewServiceContext(c {{.config}}) (*ServiceContext, error) {
-	var db *gorm.DB
+	var db *sql.DB
 	if c.Mysql.DSN != "" {
 		var err error
 		db, err = provide.Mysql(c.Name, c.Mysql.DSN)

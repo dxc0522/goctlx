@@ -21,13 +21,16 @@ func main() {
 	conf.MustLoad(*configFile, &c, conf.UseEnv())
 
 	server := rest.MustNewServer(c.RestConf)
-	defer server.Stop()
 
 	ctx, err := svc.NewServiceContext(c)
 	if err != nil {
 		fmt.Printf("NewServiceContext error: %v\n", err)
 		os.Exit(1)
 	}
+	if ctx.DB != nil {
+		defer ctx.DB.Close()
+	}
+	defer server.Stop()
 
 	handler.RegisterHandlers(server, ctx)
 	provide.ServerSetup(server, c.RestConf)
