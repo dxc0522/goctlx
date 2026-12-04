@@ -94,11 +94,19 @@ service ` + tt.serviceName + `-api {
 			assert.DirExists(t, filepath.Join(serviceDir, "internal", "types"))
 			assert.DirExists(t, filepath.Join(serviceDir, "internal", "config"))
 
+			serviceContext, err := os.ReadFile(filepath.Join(serviceDir, "internal", "svc", "servicecontext.go"))
+			require.NoError(t, err)
+			assert.Contains(t, string(serviceContext), `"database/sql"`)
+			assert.Regexp(t, `\bDB\s+\*sql\.DB\b`, string(serviceContext))
+			assert.NotContains(t, string(serviceContext), "gorm.io/")
+
 			// Check that main.go imports use correct module
 			mainGoPath := filepath.Join(serviceDir, tt.serviceName+".go")
 			if _, err := os.Stat(mainGoPath); err == nil {
 				mainContent, err := os.ReadFile(mainGoPath)
 				require.NoError(t, err)
+				assert.Contains(t, string(mainContent), "if ctx.DB != nil {")
+				assert.Contains(t, string(mainContent), "defer ctx.DB.Close()")
 				// Check for import of internal packages with correct module path
 				assert.Contains(t, string(mainContent), `"`+tt.expectedMod+"/internal/")
 			}
