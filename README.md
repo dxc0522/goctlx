@@ -17,7 +17,7 @@
 - **Logic 层注入 HTTP 对象：** Logic 结构体包含 `*http.Request` 和 `*http.ResponseWriter`，可直接操作请求/响应
 - **ServiceContext 返回 error：** `NewServiceContext` 支持返回错误，配合 `defer server.Stop()` 实现优雅启动/关闭
 - **配置支持环境变量覆盖：** 引入 `conf.UseEnv()`，新增 `AppMode` 字段（`env=APP_MODE`）
-- **MySQL 初始化：** 新生成的 API 服务通过 `github.com/gchhotels/pkgx/provide.Mysql` 初始化连接，业务代码可使用 `ServiceContext.DB`。DSN 可在 YAML 的 `Mysql.DSN` 或环境变量 `MYSQL_DSN` 中设置，留空时可独立启动 API。使用 `pkgx v0.1.0` 构建生成的服务需要 Go 1.26.11 和对应仓库的访问权限
+- **MySQL 初始化：** 新生成的 API 服务通过 `github.com/gchhotels/pkgx/provide.Mysql` 初始化连接，业务代码可使用 `ServiceContext.DB`。DSN 可在 YAML 的 `Mysql.DSN` 或环境变量 `MYSQL_DSN` 中设置，留空时可独立启动 API。使用 `pkgx v0.5.0` 构建生成的服务需要 Go 1.26.11 和对应仓库的访问权限
 
 ### Model 生成增强
 
